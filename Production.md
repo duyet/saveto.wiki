@@ -74,3 +74,11 @@ How to deploy [Saveto.co](https://saveto.co) in production server.
    ```
 
 4. Fire: [http://saveto.co](http://saveto.co)
+
+## Bonus 
+
+### PM2 auto pull from git when it's change.
+
+```sh
+pm2 install pm2-auto-pull
+```
