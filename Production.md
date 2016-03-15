@@ -29,4 +29,46 @@ How to deploy [Saveto.co](https://saveto.co) in production server.
     └──────────┴────┴─────────┴──────┴────────┴─────────┴────────┴─────────────┴──────────┘
     ```
 
+3. Config `Nginx`
+   Open nginx config file `/etc/nginx/sites-enabled/default`
+   
+   ```sh
+   sudo nano /etc/nginx/sites-enabled/default
+   ```
 
+   Update the config file with: 
+   ```
+   server {
+           listen 80 default_server;
+           listen [::]:80 default_server ipv6only=on;
+   
+           # Make site accessible from http://localhost/
+           # server_name localhost;
+   
+           location / {
+                   proxy_set_header HOST $host;
+                   proxy_set_header X-Forwarded-Proto $scheme;
+   
+   
+                   proxy_pass http://localhost:6969;
+                   proxy_http_version 1.1;
+                   proxy_set_header Upgrade $http_upgrade;
+                   proxy_set_header Connection 'upgrade';
+                   proxy_cache_bypass $http_upgrade;
+   
+   
+                  proxy_set_header   X-Real-IP             $remote_addr;
+                  proxy_set_header   X-Forwarded-For $proxy_add_x_forwarded_for;
+   
+           }
+   }   
+   
+   ...
+   ```
+
+   Save file in nano with `Ctrl + C` and press `Y`
+
+   Restart nginx:
+   ```sh
+   sudo service nginx restart
+   ```
