@@ -39,7 +39,25 @@ How to deploy [Saveto.co](https://saveto.co) in production server.
    Update the config file with: 
    ```
    server {
-           listen 80 default_server;
+           listen 80 default_server;[PM2][Module] Module downloaded
+[PM2] Process launched
+[PM2][Module] Module successfully installed and launched
+[PM2][Module] : To configure module do
+[PM2][Module] : $ pm2 conf <key> <value>
+┌──────────┬────┬─────────┬──────┬────────┬─────────┬────────┬──────────────┬──────────┐
+│ App name │ id │ mode    │ pid  │ status │ restart │ uptime │ memory       │ watching │
+├──────────┼────┼─────────┼──────┼────────┼─────────┼────────┼──────────────┼──────────┤
+│ quick    │ 0  │ cluster │ 8362 │ online │ 0       │ 12m    │ 110.535 MB   │ disabled │
+│ quick    │ 1  │ cluster │ 8371 │ online │ 0       │ 12m    │ 111.191 MB   │ disabled │
+└──────────┴────┴─────────┴──────┴────────┴─────────┴────────┴──────────────┴──────────┘
+ Module activated
+┌───────────────┬─────────┬────────────┬────────┬─────────┬─────┬─────────────┐
+│ Module        │ version │ target PID │ status │ restart │ cpu │ memory      │
+├───────────────┼─────────┼────────────┼────────┼─────────┼─────┼─────────────┤
+│ pm2-auto-pull │ N/A     │ 9360       │ online │ 0       │ 25% │ 12.586 MB   │
+└───────────────┴─────────┴────────────┴────────┴─────────┴─────┴─────────────┘
+ Use `pm2 show <id|name>` to get more details about an app
+
            listen [::]:80 default_server ipv6only=on;
    
            # Make site accessible from http://localhost/
@@ -81,4 +99,25 @@ How to deploy [Saveto.co](https://saveto.co) in production server.
 
 ```sh
 pm2 install pm2-auto-pull
+```
+
+```
+[PM2][Module] Module downloaded
+[PM2] Process launched
+[PM2][Module] Module successfully installed and launched
+[PM2][Module] : To configure module do
+[PM2][Module] : $ pm2 conf <key> <value>
+┌──────────┬────┬─────────┬──────┬────────┬─────────┬────────┬──────────────┬──────────┐
+│ App name │ id │ mode    │ pid  │ status │ restart │ uptime │ memory       │ watching │
+├──────────┼────┼─────────┼──────┼────────┼─────────┼────────┼──────────────┼──────────┤
+│ quick    │ 0  │ cluster │ 8362 │ online │ 0       │ 12m    │ 110.535 MB   │ disabled │
+│ quick    │ 1  │ cluster │ 8371 │ online │ 0       │ 12m    │ 111.191 MB   │ disabled │
+└──────────┴────┴─────────┴──────┴────────┴─────────┴────────┴──────────────┴──────────┘
+ Module activated
+┌───────────────┬─────────┬────────────┬────────┬─────────┬─────┬─────────────┐
+│ Module        │ version │ target PID │ status │ restart │ cpu │ memory      │
+├───────────────┼─────────┼────────────┼────────┼─────────┼─────┼─────────────┤
+│ pm2-auto-pull │ N/A     │ 9360       │ online │ 0       │ 25% │ 12.586 MB   │
+└───────────────┴─────────┴────────────┴────────┴─────────┴─────┴─────────────┘
+ Use `pm2 show <id|name>` to get more details about an app
 ```
