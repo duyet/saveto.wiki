@@ -121,3 +121,6 @@ pm2 install pm2-auto-pull
 └───────────────┴─────────┴────────────┴────────┴─────────┴─────┴─────────────┘
  Use `pm2 show <id|name>` to get more details about an app
 ```
+
+### Dropbox auto backup database and source code by cronjob
+See [https://github.com/duyetdev/server-dropbox-backup-schedule](https://github.com/duyetdev/server-dropbox-backup-schedule)
