@@ -72,3 +72,5 @@ How to deploy [Saveto.co](https://saveto.co) in production server.
    ```sh
    sudo service nginx restart
    ```
+
+4. Fire: [http://saveto.co](http://saveto.co)
