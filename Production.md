@@ -124,3 +124,8 @@ pm2 install pm2-auto-pull
 
 ### Dropbox auto backup database and source code by cronjob
 See [https://github.com/duyetdev/server-dropbox-backup-schedule](https://github.com/duyetdev/server-dropbox-backup-schedule)
+
+### PM2 auto resurrect process at startup.
+```sh
+pm2 startup [platform] # [platform] = ubuntu, centos, redhat, gentoo, systemd, darwin, amazon
+```
