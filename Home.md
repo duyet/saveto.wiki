@@ -1,3 +1,1 @@
-Welcome to the saveto wiki!
-
-1. [Production](./Production)
+Checkout [Project Wiki](https://github.com/saveto-co/wiki/wiki)
